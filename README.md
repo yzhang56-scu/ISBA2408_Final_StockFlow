@@ -63,9 +63,10 @@ DATABASE_URL="postgresql://stockflow:stockflow@localhost:5435/stockflow?schema=p
 
 ```bash
 npm install
+npx prisma generate
 ```
 
-The app itself runs inside Docker, but the Prisma command-line tools (migrations, seed, Studio) come from these local dependencies, pinned to the project's Prisma version.
+The app itself runs inside Docker, but the Prisma command-line tools (migrations, seed, Studio) come from these local dependencies, pinned to the project's Prisma version. The second command prepares the Prisma Client from the schema for those tools — some newer npm versions skip package install scripts during `npm install`, which would otherwise leave it ungenerated.
 
 ### 4. Start both containers
 
@@ -192,4 +193,5 @@ StockFlow/
 - **Port already in use** — change the published ports in `docker-compose.yml` (e.g. `"3003:3000"`) and the port in `.env`, then `docker compose up -d`.
 - **First start is slow** — the app container installs its npm dependencies on boot; later starts are faster.
 - **PowerShell blocks `npm` with a "running scripts is disabled" error (Windows)** — a script-execution policy quirk. Run the command in a regular Command Prompt window, or use `npm.cmd` instead of `npm`.
+- **Seed fails with "@prisma/client did not initialize yet"** — the Prisma Client was not generated (newer npm versions can skip the install scripts that generate it). Run `npx prisma generate`, then retry the seed.
 - **Database seems empty after a restart** — make sure you did not run `docker compose down -v`; plain `down` keeps the data volume.

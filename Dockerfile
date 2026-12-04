@@ -9,6 +9,8 @@ RUN npm install --no-audit --no-fund
 
 COPY . .
 
+RUN npx prisma generate
+
 EXPOSE 3000
 
 CMD ["sh", "-c", "npm install --no-audit --no-fund && npm run dev"]
