@@ -1,0 +1,261 @@
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.page h1 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.card h3 {
+  font-size: 0.9rem;
+  margin: 1rem 0 0.5rem;
+  color: #374151;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.topRow label,
+.lineRow label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.topRow input,
+.topRow select,
+.lineRow input,
+.lineRow select {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: #ffffff;
+  color: #111827;
+}
+
+.topRow input:focus,
+.topRow select:focus,
+.lineRow input:focus,
+.lineRow select:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+  border-color: #2563eb;
+}
+
+.lineRow {
+  display: grid;
+  grid-template-columns: minmax(240px, 2.2fr) 1fr 1fr auto;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+
+.lineRow input {
+  width: 100%;
+}
+
+.lineRow button,
+.addLine {
+  background: #ffffff;
+  color: #374151;
+  border-color: #d1d5db;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.7rem;
+}
+
+.lineRow button:hover:not(:disabled),
+.addLine:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.addLine {
+  margin-bottom: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.actions button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.actions button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.actions button:disabled,
+.lineRow button:disabled,
+.addLine:disabled,
+.rowActions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.actions button[type="button"] {
+  background: #ffffff;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.detailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.detailHeader button {
+  background: #ffffff;
+  color: #374151;
+  border-color: #d1d5db;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.detailMeta {
+  font-size: 0.9rem;
+  color: #374151;
+  margin: 0.25rem 0;
+}
+
+.orderTotal {
+  text-align: right;
+  font-weight: 700;
+  margin: 0.6rem 0 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.rowActions button {
+  background: #ffffff;
+  color: #374151;
+  border-color: #d1d5db;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.rowActions button:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.rowActions button.primary {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.rowActions button.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.rowActions button.receive {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
+.rowActions button.receive:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.pillDraft,
+.pillSubmitted,
+.pillReceived,
+.pillCancelled {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pillDraft {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.pillSubmitted {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.pillReceived {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pillCancelled {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}

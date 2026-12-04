@@ -1,69 +1,126 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import styles from "./page.module.css";
 
-export default function Home() {
+type OpenOrder = { purchaseOrderId: number; supplierName: string; quantity: number };
+
+type LowStockProduct = {
+  id: number;
+  name: string;
+  sku: string;
+  stockQty: number;
+  reorderPoint: number;
+  totalOnOrder: number;
+  openOrders: OpenOrder[];
+};
+
+type DashboardData = { totalProducts: number; lowStock: LowStockProduct[] };
+
+export default function DashboardPage() {
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/dashboard/low-stock");
+        if (cancelled) return;
+        if (res.ok) {
+          setData(await res.json());
+          setError(null);
+        } else {
+          setError("Could not load the dashboard.");
+        }
+      } catch {
+        if (!cancelled) setError("Network error while loading the dashboard.");
+      } finally {
+        if (!cancelled) setLoaded(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className={styles.page}>
+      <h1>Dashboard</h1>
+      <p className={styles.subtitle}>
+        Products at or below their reorder point, with orders already on the way so you do not
+        order twice.
+      </p>
+
+      {error && <div className={styles.error}>{error}</div>}
+
+      {loaded && data && (
+        <>
+          <p className={styles.summary}>
+            {data.lowStock.length === 0
+              ? `All ${data.totalProducts} products are healthy.`
+              : `${data.lowStock.length} of ${data.totalProducts} products need reordering.`}
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+          {data.lowStock.length === 0 ? (
+            <section className={styles.allGood}>
+              No low-stock products right now. Nothing to reorder.
+            </section>
+          ) : (
+            <section className={styles.card}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Stock</th>
+                    <th>Reorder point</th>
+                    <th>Already on order (submitted)</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.lowStock.map((product) => (
+                    <tr key={product.id}>
+                      <td>{product.name}</td>
+                      <td>{product.sku}</td>
+                      <td className={styles.stockLow}>{product.stockQty}</td>
+                      <td>{product.reorderPoint}</td>
+                      <td>
+                        {product.openOrders.length === 0 ? (
+                          <span className={styles.none}>Nothing on order</span>
+                        ) : (
+                          <div>
+                            <strong>{product.totalOnOrder} units on order</strong>
+                            {product.openOrders.map((order) => (
+                              <div className={styles.openLine} key={order.purchaseOrderId}>
+                                <Link href={`/purchase-orders?order=${order.purchaseOrderId}`}>
+                                  {order.supplierName} ×{order.quantity} (Order #
+                                  {order.purchaseOrderId})
+                                </Link>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </td>
+                      <td>
+                        <Link
+                          className={styles.reorderButton}
+                          href={`/purchase-orders?reorder=${product.id}`}
+                        >
+                          Reorder
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+        </>
+      )}
+    </main>
   );
 }

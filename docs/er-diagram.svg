@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="850" viewBox="0 0 1150 850" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1150" height="850" fill="#ffffff"/>
+  <text x="575" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">StockFlow - Entity Relationship Diagram (from prisma/schema.prisma)</text>
+
+  <rect x="50" y="140" width="250" height="144" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <rect x="50" y="140" width="250" height="30" rx="8" fill="#1e293b"/>
+  <text x="62" y="160" font-size="13" font-weight="700" fill="#ffffff">Supplier</text>
+  <text x="62" y="184" font-size="11" fill="#0f172a">id</text>
+  <text x="290" y="184" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+  <text x="62" y="203" font-size="11" fill="#0f172a">name</text>
+  <text x="290" y="203" text-anchor="end" font-size="10.5" fill="#64748b">String</text>
+  <text x="62" y="222" font-size="11" fill="#0f172a">contactName</text>
+  <text x="290" y="222" text-anchor="end" font-size="10.5" fill="#64748b">String? (optional)</text>
+  <text x="62" y="241" font-size="11" fill="#0f172a">email</text>
+  <text x="290" y="241" text-anchor="end" font-size="10.5" fill="#64748b">String? (optional)</text>
+  <text x="62" y="260" font-size="11" fill="#0f172a">phone</text>
+  <text x="290" y="260" text-anchor="end" font-size="10.5" fill="#64748b">String? (optional)</text>
+  <text x="62" y="279" font-size="11" fill="#0f172a">createdAt, updatedAt</text>
+  <text x="290" y="279" text-anchor="end" font-size="10.5" fill="#64748b">timestamps</text>
+
+  <rect x="400" y="100" width="310" height="201" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <rect x="400" y="100" width="310" height="30" rx="8" fill="#1e293b"/>
+  <text x="412" y="120" font-size="13" font-weight="700" fill="#ffffff">PurchaseOrder</text>
+  <text x="412" y="144" font-size="11" fill="#0f172a">id</text>
+  <text x="700" y="144" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+  <text x="412" y="163" font-size="11" fill="#0f172a">supplierId</text>
+  <text x="700" y="163" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb">FK -&gt; Supplier</text>
+  <text x="412" y="182" font-size="11" fill="#0f172a">status</text>
+  <text x="700" y="182" text-anchor="end" font-size="10.5" fill="#64748b">enum, default DRAFT</text>
+  <text x="424" y="201" font-size="10.5" fill="#94a3b8">DRAFT, SUBMITTED, RECEIVED, CANCELLED</text>
+  <text x="412" y="220" font-size="11" fill="#0f172a">orderDate</text>
+  <text x="700" y="220" text-anchor="end" font-size="10.5" fill="#64748b">default now</text>
+  <text x="412" y="239" font-size="11" fill="#0f172a">expectedDate</text>
+  <text x="700" y="239" text-anchor="end" font-size="10.5" fill="#64748b">DateTime? (optional)</text>
+  <text x="412" y="258" font-size="11" fill="#0f172a">receivedAt</text>
+  <text x="700" y="258" text-anchor="end" font-size="10.5" fill="#64748b">DateTime? (optional)</text>
+  <text x="412" y="277" font-size="11" fill="#0f172a">notes</text>
+  <text x="700" y="277" text-anchor="end" font-size="10.5" fill="#64748b">String? (optional)</text>
+  <text x="412" y="296" font-size="11" fill="#0f172a">createdAt, updatedAt</text>
+  <text x="700" y="296" text-anchor="end" font-size="10.5" fill="#64748b">timestamps</text>
+
+  <rect x="810" y="140" width="280" height="144" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <rect x="810" y="140" width="280" height="30" rx="8" fill="#1e293b"/>
+  <text x="822" y="160" font-size="13" font-weight="700" fill="#ffffff">Product</text>
+  <text x="822" y="184" font-size="11" fill="#0f172a">id</text>
+  <text x="1080" y="184" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+  <text x="822" y="203" font-size="11" fill="#0f172a">name</text>
+  <text x="1080" y="203" text-anchor="end" font-size="10.5" fill="#64748b">String</text>
+  <text x="822" y="222" font-size="11" fill="#0f172a">sku</text>
+  <text x="1080" y="222" text-anchor="end" font-size="10.5" fill="#64748b">String, unique</text>
+  <text x="822" y="241" font-size="11" fill="#0f172a">stockQty</text>
+  <text x="1080" y="241" text-anchor="end" font-size="10.5" fill="#64748b">Int, default 0</text>
+  <text x="822" y="260" font-size="11" fill="#0f172a">reorderPoint</text>
+  <text x="1080" y="260" text-anchor="end" font-size="10.5" fill="#64748b">Int, default 0</text>
+  <text x="822" y="279" font-size="11" fill="#0f172a">createdAt, updatedAt</text>
+  <text x="1080" y="279" text-anchor="end" font-size="10.5" fill="#64748b">timestamps</text>
+
+  <rect x="420" y="460" width="290" height="144" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <rect x="420" y="460" width="290" height="30" rx="8" fill="#1e293b"/>
+  <text x="432" y="480" font-size="13" font-weight="700" fill="#ffffff">PurchaseOrderItem</text>
+  <text x="432" y="504" font-size="11" fill="#0f172a">id</text>
+  <text x="700" y="504" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+  <text x="432" y="523" font-size="11" fill="#0f172a">purchaseOrderId</text>
+  <text x="700" y="523" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb">FK -&gt; PurchaseOrder</text>
+  <text x="432" y="542" font-size="11" fill="#0f172a">productId</text>
+  <text x="700" y="542" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb">FK -&gt; Product</text>
+  <text x="432" y="561" font-size="11" fill="#0f172a">quantity</text>
+  <text x="700" y="561" text-anchor="end" font-size="10.5" fill="#64748b">Int, positive whole number</text>
+  <text x="432" y="580" font-size="11" fill="#0f172a">unitCost</text>
+  <text x="700" y="580" text-anchor="end" font-size="10.5" fill="#64748b">Decimal(10, 2)</text>
+  <text x="432" y="599" font-size="11" fill="#0f172a">purchaseOrderId + productId</text>
+  <text x="700" y="599" text-anchor="end" font-size="10.5" fill="#64748b">unique (composite)</text>
+
+  <rect x="810" y="470" width="280" height="163" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <rect x="810" y="470" width="280" height="30" rx="8" fill="#1e293b"/>
+  <text x="822" y="490" font-size="13" font-weight="700" fill="#ffffff">InventoryTransaction</text>
+  <text x="822" y="514" font-size="11" fill="#0f172a">id</text>
+  <text x="1080" y="514" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+  <text x="822" y="533" font-size="11" fill="#0f172a">productId</text>
+  <text x="1080" y="533" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb">FK -&gt; Product</text>
+  <text x="822" y="552" font-size="11" fill="#0f172a">type</text>
+  <text x="1080" y="552" text-anchor="end" font-size="10.5" fill="#64748b">enum: RECEIVE, ADJUSTMENT</text>
+  <text x="822" y="571" font-size="11" fill="#0f172a">quantityDelta</text>
+  <text x="1080" y="571" text-anchor="end" font-size="10.5" fill="#64748b">Int, + or -</text>
+  <text x="822" y="590" font-size="11" fill="#0f172a">purchaseOrderId</text>
+  <text x="1080" y="590" text-anchor="end" font-size="10.5" font-weight="700" fill="#7c3aed">FK -&gt; PurchaseOrder (OPTIONAL)</text>
+  <text x="822" y="609" font-size="11" fill="#0f172a">note</text>
+  <text x="1080" y="609" text-anchor="end" font-size="10.5" fill="#64748b">String? (optional)</text>
+  <text x="822" y="628" font-size="11" fill="#0f172a">createdAt</text>
+  <text x="1080" y="628" text-anchor="end" font-size="10.5" fill="#64748b">default now</text>
+
+  <line x1="300" y1="218" x2="400" y2="218" stroke="#334155" stroke-width="1.5"/>
+  <text x="308" y="212" font-size="11" font-weight="700" fill="#334155">1</text>
+  <text x="392" y="212" text-anchor="end" font-size="11" font-weight="700" fill="#334155">N</text>
+  <text x="350" y="242" text-anchor="middle" font-size="10.5" font-style="italic" fill="#475569">one-to-many</text>
+
+  <line x1="555" y1="301" x2="555" y2="460" stroke="#334155" stroke-width="1.5"/>
+  <text x="567" y="320" font-size="11" font-weight="700" fill="#334155">1</text>
+  <text x="567" y="450" font-size="11" font-weight="700" fill="#334155">N</text>
+  <text x="575" y="385" font-size="10.5" font-style="italic" fill="#475569">one-to-many</text>
+
+  <path d="M810,240 H760 V530 H710" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <text x="802" y="232" text-anchor="end" font-size="11" font-weight="700" fill="#334155">1</text>
+  <text x="722" y="522" font-size="11" font-weight="700" fill="#334155">N</text>
+  <text x="770" y="390" font-size="10.5" font-style="italic" fill="#475569">one-to-many</text>
+
+  <line x1="950" y1="284" x2="950" y2="470" stroke="#334155" stroke-width="1.5"/>
+  <text x="962" y="310" font-size="11" font-weight="700" fill="#334155">1</text>
+  <text x="962" y="455" font-size="11" font-weight="700" fill="#334155">N</text>
+  <text x="962" y="385" font-size="10.5" font-style="italic" fill="#475569">one-to-many</text>
+
+  <path d="M400,260 H375 V700 H830 V633" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="387" y="312" font-size="11" font-weight="700" fill="#7c3aed">0..1</text>
+  <text x="845" y="692" font-size="11" font-weight="700" fill="#7c3aed">0..N</text>
+  <text x="600" y="688" text-anchor="middle" font-size="10.5" font-style="italic" fill="#7c3aed">one-to-many (optional): 0..N per order, 0..1 per record</text>
+
+  <rect x="40" y="730" width="1070" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="60" y="754" font-size="12.5" fill="#334155"><tspan font-weight="700">PK</tspan> = primary key (auto-increment id).  <tspan font-weight="700" fill="#2563eb">FK</tspan> = foreign key.  Solid lines = required links, dashed purple line = optional link.</text>
+  <text x="60" y="773" font-size="12.5" fill="#334155">All five relationships are one-to-many.  The only optional link is InventoryTransaction.purchaseOrderId - empty for opening-stock adjustments (seed).</text>
+  <text x="60" y="792" font-size="12.5" fill="#334155">The database blocks deleting a supplier or product that still has related records, so purchase and stock history stays complete.</text>
+</svg>

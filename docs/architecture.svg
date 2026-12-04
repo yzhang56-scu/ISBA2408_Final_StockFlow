@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="910" viewBox="0 0 1000 910" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="910" fill="#ffffff"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">StockFlow - System Architecture</text>
+
+  <rect x="40" y="70" width="230" height="90" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="155" y="105" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">You - web browser</text>
+  <text x="155" y="128" text-anchor="middle" font-size="12" fill="#475569">open http://localhost:3002</text>
+
+  <rect x="730" y="70" width="230" height="90" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="845" y="98" text-anchor="middle" font-size="14" font-weight="600" fill="#5b21b6">Prisma CLI (your computer)</text>
+  <text x="845" y="119" text-anchor="middle" font-size="12" fill="#6b7280">migrate, seed, studio</text>
+  <text x="845" y="137" text-anchor="middle" font-size="12" fill="#6b7280">reads .env -&gt; localhost:5435</text>
+
+  <rect x="40" y="200" width="920" height="570" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="230" y="228" font-size="14" font-weight="700" fill="#334155">Docker Compose - one command starts and runs both containers together</text>
+
+  <line x1="200" y1="160" x2="200" y2="246" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="200" cy="205" r="10" fill="#2563eb"/>
+  <text x="200" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="216" y="201" font-size="11" fill="#475569">HTTP request</text>
+  <text x="216" y="217" font-size="11" fill="#475569">localhost:3002</text>
+
+  <line x1="845" y1="160" x2="845" y2="426" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <circle cx="863" cy="290" r="10" fill="#7c3aed"/>
+  <text x="863" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
+  <text x="878" y="287" font-size="11" fill="#6b7280">published host port</text>
+  <text x="878" y="303" font-size="11" fill="#6b7280">5435 -&gt; 5432</text>
+
+  <rect x="70" y="250" width="380" height="430" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="260" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">stockflow-app</text>
+  <text x="260" y="299" text-anchor="middle" font-size="11.5" fill="#475569">Next.js 16 (React + TypeScript), container port 3000</text>
+
+  <rect x="100" y="315" width="340" height="90" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="270" y="345" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Web pages (React)</text>
+  <text x="270" y="366" text-anchor="middle" font-size="11" fill="#475569">dashboard, products, suppliers,</text>
+  <text x="270" y="384" text-anchor="middle" font-size="11" fill="#475569">purchase orders, inventory history</text>
+
+  <line x1="270" y1="405" x2="270" y2="441" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="295" cy="423" r="10" fill="#2563eb"/>
+  <text x="295" y="427" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="311" y="427" font-size="11" fill="#475569">fetch('/api/...')</text>
+
+  <rect x="100" y="445" width="340" height="90" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="270" y="473" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">API route handlers (TypeScript)</text>
+  <text x="270" y="494" text-anchor="middle" font-size="10.5" fill="#475569">/api/products, /api/suppliers, /api/purchase-orders</text>
+  <text x="270" y="512" text-anchor="middle" font-size="10.5" fill="#475569">/api/inventory-transactions, /api/dashboard/low-stock</text>
+
+  <line x1="270" y1="535" x2="270" y2="561" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="283" y="553" font-size="11" fill="#475569">queries</text>
+
+  <rect x="100" y="565" width="340" height="80" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="270" y="596" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Prisma Client</text>
+  <text x="270" y="618" text-anchor="middle" font-size="11" fill="#475569">src/lib/prisma.ts - one shared, typed connection</text>
+
+  <line x1="442" y1="605" x2="604" y2="605" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="525" cy="605" r="10" fill="#2563eb"/>
+  <text x="525" y="609" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="525" y="585" text-anchor="middle" font-size="11" fill="#475569">SQL</text>
+
+  <rect x="610" y="430" width="310" height="210" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="765" y="462" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">stockflow-db</text>
+  <text x="765" y="488" text-anchor="middle" font-size="13" fill="#475569">PostgreSQL 16</text>
+  <text x="765" y="512" text-anchor="middle" font-size="11.5" fill="#475569">database: stockflow</text>
+  <text x="765" y="534" text-anchor="middle" font-size="11.5" fill="#475569">container port 5432</text>
+
+  <line x1="765" y1="640" x2="765" y2="678" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="742" cy="659" r="10" fill="#2563eb"/>
+  <text x="742" y="663" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+
+  <path d="M615,692 v55 a150,12 0 0 0 300,0 v-55" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <ellipse cx="765" cy="692" rx="150" ry="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="765" y="716" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14532d">stockflow_stockflow_pgdata (named volume)</text>
+  <text x="765" y="734" text-anchor="middle" font-size="10.5" fill="#475569">data survives container restarts</text>
+  <text x="765" y="751" text-anchor="middle" font-size="10.5" fill="#475569">when the database volume is retained</text>
+
+  <rect x="40" y="780" width="920" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="60" y="804" font-size="12.5" fill="#334155"><tspan font-weight="700" fill="#2563eb">1</tspan>  You open pages over HTTP - localhost:3002 is published to the app container's port 3000.</text>
+  <text x="60" y="823" font-size="12.5" fill="#334155"><tspan font-weight="700" fill="#2563eb">2</tspan>  Pages call the app's own API routes (fetch "/api/...") - the UI and the API live in one Next.js server.</text>
+  <text x="60" y="842" font-size="12.5" fill="#334155"><tspan font-weight="700" fill="#2563eb">3</tspan>  API handlers query PostgreSQL through Prisma Client over Docker's internal network (hostname db, port 5432).</text>
+  <text x="60" y="861" font-size="12.5" fill="#334155"><tspan font-weight="700" fill="#2563eb">4</tspan>  Data survives container restarts when the database volume is retained.</text>
+  <text x="60" y="880" font-size="12.5" fill="#334155"><tspan font-weight="700" fill="#7c3aed">5</tspan>  The Prisma CLI on your computer reaches the database through published host port 5435 (migrate, seed, Studio).</text>
+</svg>
