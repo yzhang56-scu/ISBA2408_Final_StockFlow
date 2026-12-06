@@ -37,8 +37,8 @@ StockFlow intentionally has **no sales features** — it covers buying and stock
 ### 1. Get the code
 
 ```bash
-git clone https://github.com/yzhang56-scu/ISBA2408_Final_StockFlow.git
-cd ISBA2408_Final_StockFlow
+git clone https://github.com/yzhang56-scu/ISBA2438_Final_StockFlow.git
+cd ISBA2438_Final_StockFlow
 ```
 
 ### 2. Configure the environment
